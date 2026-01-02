@@ -1,0 +1,136 @@
+.intro-experience {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  background: #000000;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 0.5s ease-out;
+}
+
+.intro-experience.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro-experience canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Skip Button */
+.skip-button {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  z-index: 10000;
+  animation: fadeInButton 0.5s ease-out;
+}
+
+.skip-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+.skip-button:active {
+  transform: translateY(0);
+}
+
+.skip-icon {
+  width: 16px;
+  height: 16px;
+}
+
+@keyframes fadeInButton {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Brand Overlay */
+.intro-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 10;
+  pointer-events: none;
+  animation: fadeInOverlay 1.5s ease-out;
+}
+
+.intro-brand {
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: linear-gradient(135deg, #ffffff 0%, #a0a0a0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 1rem;
+  opacity: 0.9;
+}
+
+.intro-tagline {
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  color: #d97706;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 300;
+  opacity: 0.8;
+}
+
+@keyframes fadeInOverlay {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* Mobile Optimization */
+@media (max-width: 768px) {
+  .skip-button {
+    top: 1rem;
+    right: 1rem;
+    padding: 0.625rem 1.25rem;
+    font-size: 0.75rem;
+  }
+
+  .intro-brand {
+    font-size: clamp(2rem, 12vw, 4rem);
+  }
+
+  .intro-tagline {
+    font-size: clamp(0.75rem, 3vw, 1rem);
+  }
+}
