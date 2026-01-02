@@ -83,12 +83,12 @@ const IntroExperience = ({ onComplete }) => {
       },
       vertexShader: `
         attribute float size;
-        attribute vec3 color;
+        attribute vec3 customColor;
         varying vec3 vColor;
         uniform float time;
         
         void main() {
-          vColor = color;
+          vColor = customColor;
           vec3 pos = position;
           
           // Subtle drift motion
